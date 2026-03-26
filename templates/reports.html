@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Reports - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness Admin</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Admin Home</a></li>
+        <li><a href="{{ url_for('manage_members') }}">👥 Manage Members</a></li>
+        <li><a href="{{ url_for('manage_trainers') }}">🏋️ Manage Trainers</a></li>
+        <li><a href="{{ url_for('reports') }}" class="active">📋 Reports</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Platform Reports & Analytics</h1>
+        <p>Insights into user growth, engagement, and revenue.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card" style="border-top: 4px solid var(--primary-color);">
+            <h3>📈 User Growth</h3>
+            <p>Total Users: <strong>{{ stats.total_users }}</strong></p>
+            <p>New this Month: <strong>{{ stats.recent_users }}</strong></p>
+        </div>
+        <div class="card" style="border-top: 4px solid var(--accent-color);">
+            <h3>💰 Membership Revenue</h3>
+            <p>Active Paid Members: <strong>{{ stats.paid_members }}</strong></p>
+            <p>Conversion Rate: <strong>{{ stats.conversion_rate }}%</strong></p>
+        </div>
+        <div class="card" style="border-top: 4px solid #fff;">
+            <h3>🏋️ Training Activity</h3>
+            <p>Total Attendance Logs: <strong>{{ stats.total_attendance }}</strong></p>
+            <p>Completed Bookings: <strong>{{ stats.total_bookings }}</strong></p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+        <h3>📊 Recent Activity Log</h3>
+        <table style="font-size: 0.9rem;">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>User ID</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                    <td>{{ log.event }}</td>
+                    <td>{{ log.user_id }}</td>
+                    <td>{{ log.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

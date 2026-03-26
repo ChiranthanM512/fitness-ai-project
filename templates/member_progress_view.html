@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Progress - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Member Progress: {{ member.name }}</h1>
+        <p>Review metrics, weight history, and active workout routines.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>📈 Weight Trend</h3>
+            <canvas id="weightChart"></canvas>
+        </div>
+        <div class="card">
+            <h3>📊 Analysis Summary</h3>
+            <div style="font-size: 1.2rem; margin-top: 1rem;">
+                <p>Status: <strong style="color: {{ stats.color }}">{{ stats.category }}</strong></p>
+                <p>BMI: <strong>{{ stats.bmi }}</strong></p>
+                <p>Total Weight Lost: <strong style="color: var(--primary-color);">{{ stats.weight_lost }} kg</strong></p>
+                <p>Training Weeks: <strong>{{ member.weeks_trained or 0 }}</strong></p>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="{{ url_for('edit_workout_trainer', id=member.user_id) }}" class="btn-primary" style="text-decoration: none; background: var(--secondary-color);">Customize Workout 🏋️</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+        <h3>🏋️ Active Workout Plan (Goal: {{ plan.goal }})</h3>
+        <p>Intensity: 🛰️ <strong>{{ plan.intensity }}</strong></p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+            {% for day, exercise in plan.routine.items() %}
+            <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--primary-color);">
+                <strong>{{ day }}</strong>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-dim);">{{ exercise }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn-primary" style="text-decoration: none; background: #333;">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('weightChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ stats.chart_labels|tojson }},
+        datasets: [{
+            label: 'Weight (kg)',
+            data: {{ stats.chart_data|tojson }},
+            borderColor: '#00d2ff',
+            backgroundColor: 'rgba(0, 210, 255, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#00d2ff',
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: '#888' }
+            },
+            x: {
+                grid: { display: false },
+                ticks: { color: '#888' }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}" class="active">👤 Profile</a></li>
+        {% if session['role'] == 'Member' %}
+        <li><a href="{{ url_for('prediction') }}">📊 Prediction</a></li>
+        <li><a href="{{ url_for('workout') }}">🏋️ Workout Plan</a></li>
+        <li><a href="{{ url_for('available_classes') }}">📅 Classes</a></li>
+        <li><a href="{{ url_for('membership') }}">💳 Membership</a></li>
+        <li><a href="{{ url_for('progress') }}">📈 Progress</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>{{ session['role'] }} Profile</h1>
+        <p>Manage your professional info and coaching specialization.</p>
+    </header>
+
+    <div class="card" style="max-width: 600px;">
+        <h3>👤 Profile Details</h3>
+        <table style="margin-top: 1rem; width: 100%;">
+            <tr><th style="text-align: left; padding: 10px;">Name</th><td style="padding: 10px;">{{ user.name }}</td></tr>
+            
+            {% if session['role'] == 'Trainer' %}
+            <tr><th style="text-align: left; padding: 10px;">Specialization</th><td style="padding: 10px;">{{ user.specialty }}</td></tr>
+            {% else %}
+            <tr><th style="text-align: left; padding: 10px;">Age</th><td style="padding: 10px;">{{ user.age or 'N/A' }} years</td></tr>
+            <tr><th style="text-align: left; padding: 10px;">Height</th><td style="padding: 10px;">{{ user.height or 'N/A' }} cm</td></tr>
+            <tr><th style="text-align: left; padding: 10px;">Weight</th><td style="padding: 10px;">{{ user.weight or 'N/A' }} kg</td></tr>
+            <tr><th style="text-align: left; padding: 10px;">Target</th><td style="padding: 10px;">{{ user.target_weight or 'N/A' }} kg</td></tr>
+            <tr><th style="text-align: left; padding: 10px;">Plan</th><td style="padding: 10px;"><span style="color: var(--primary-color);">{{ user.plan_type }} Member</span></td></tr>
+            <tr><th style="text-align: left; padding: 10px;">Status</th><td style="padding: 10px;"><span style="color: var(--accent-color);">{{ user.membership_status }}</span></td></tr>
+            {% endif %}
+        </table>
+        
+        <div style="margin-top: 2rem;">
+            <a href="{{ url_for('edit_profile') }}" class="btn-primary" style="width: auto; text-decoration: none; display: inline-block; text-align: center;">Edit Profile ✍️</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

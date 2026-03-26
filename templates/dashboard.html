@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}" class="active">🏠 My Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}">👤 My Profile</a></li>
+        <li><a href="{{ url_for('prediction') }}">📊 Prediction</a></li>
+        <li><a href="{{ url_for('workout') }}">🏋️ Workout Plan</a></li>
+        <li><a href="{{ url_for('available_classes') }}">📅 Classes</a></li>
+        <li><a href="{{ url_for('membership') }}">💳 Membership</a></li>
+        <li><a href="{{ url_for('progress') }}">📈 Progress</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Welcome Back, Champion</h1>
+        <p>Your AI-driven fitness journey starts here.</p>
+        
+        <form action="{{ url_for('mark_attendance') }}" method="POST" style="margin-top: 15px;">
+            <button type="submit" class="btn-primary" style="background: linear-gradient(90deg, #ff4b2b, #ff416c); border: none; padding: 12px 25px; cursor: pointer; border-radius: 8px; font-weight: 600;">
+                🔥 Mark Today's Workout Done
+            </button>
+        </form>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>👤 Personal Stats</h3>
+            <p>Weight: <strong>{{ user.weight }} kg</strong></p>
+            <p>Height: <strong>{{ user.height }} cm</strong></p>
+            <p>BMI: <strong>{{ "%.1f"|format(user.weight / ((user.height/100)**2)) }}</strong></p>
+            <a href="{{ url_for('edit_profile') }}" style="color: var(--primary-color); text-decoration: none; display: block; margin-top: 10px;">Edit Stats ✍️</a>
+        </div>
+        <div class="card" style="border-left: 5px solid var(--accent-color);">
+            <h3>⭐ Membership</h3>
+            <p>Status: <span style="color: var(--accent-color); font-weight: 700;">{{ user.membership_status }}</span></p>
+            <p>Plan: <strong>{{ user.plan_type }}</strong> Member</p>
+            {% if user.expiry_date %}
+            <p>Expires: {{ user.expiry_date }}</p>
+            {% endif %}
+            <a href="{{ url_for('membership') }}" style="color: var(--primary-color); text-decoration: none; display: block; margin-top: 10px;">Manage Plan 💳</a>
+        </div>
+        <div class="card" style="border-left: 5px solid #ff4b2b;">
+            <h3>🔥 Activity Streak</h3>
+            <p>Total Workouts: <strong style="font-size: 1.5rem; color: #ff4b2b;">{{ attendance }}</strong></p>
+            <p>Progress to Next Week:</p>
+            <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; margin: 10px 0;">
+                <div style="width: {{ (days_this_week / 7) * 100 }}%; height: 100%; background: #ff4b2b; border-radius: 5px;"></div>
+            </div>
+            <small style="color: var(--text-dim);">{{ days_to_milestone }} days left until your next milestone!</small>
+        </div>
+        <div class="card">
+            <h3>📈 Weight Trend</h3>
+            <p>Check your latest transformation in the progress tab.</p>
+            <a href="{{ url_for('progress') }}" style="color: var(--primary-color); text-decoration: none; display: block; margin-top: 10px;">View Full Analytics 📊</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

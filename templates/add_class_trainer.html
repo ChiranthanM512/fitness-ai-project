@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Class - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness Coach</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}">👤 My Profile</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Schedule New Class</h1>
+        <p>Create a group session for your members.</p>
+    </header>
+
+    <div class="card" style="max-width: 600px;">
+        <form method="POST">
+            <div class="form-group">
+                <label>Class Name</label>
+                <input type="text" name="class_name" placeholder="Morning HIIT" required>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label>Schedule (Day & Time)</label>
+                <input type="text" name="schedule" placeholder="Mon/Wed/Fri - 08:00 AM" required>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 10px;">
+                <button type="submit" class="btn-primary">Launch Class 🚀</button>
+                <a href="{{ url_for('dashboard') }}" class="btn-primary" style="background: #333; text-decoration: none; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

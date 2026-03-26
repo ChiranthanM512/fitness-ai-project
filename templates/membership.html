@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+        <li><a href="{{ url_for('prediction') }}">📊 Prediction</a></li>
+        <li><a href="{{ url_for('workout') }}">🏋️ Workout Plan</a></li>
+        <li><a href="{{ url_for('available_classes') }}">📅 Classes</a></li>
+        <li><a href="{{ url_for('membership') }}" class="active">💳 Membership</a></li>
+        <li><a href="{{ url_for('progress') }}">📈 Progress</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Membership Plans</h1>
+        <p>Choose the best plan for your fitness journey.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2 style="color: var(--primary-color);">Basic</h2>
+            <p style="font-size: 2rem; font-weight: 700; margin: 1rem 0;">$29/mo</p>
+            <ul style="color: var(--text-dim); list-style: none; margin-bottom: 2rem;">
+                <li>✓ Gym Access</li>
+                <li>✓ Basic App Features</li>
+                <li>✗ Personal Trainer</li>
+            </ul>
+                <a href="{{ url_for('payment', plan='Basic') }}" class="btn-primary" style="text-decoration: none; display: block; text-align: center;">Select Plan</a>
+            </div>
+
+        <div class="card" style="border: 1px solid var(--primary-color); position: relative;">
+            <div style="position: absolute; top: 10px; right: 20px; color: var(--accent-color); font-weight: 700;">MOST POPULAR</div>
+            <h2 style="color: var(--primary-color);">Premium</h2>
+            <div class="price">$59/yr</div>
+            <ul style="list-style: none; margin: 1rem 0; color: #ccc;">
+                <li>✓ 24/7 Priority Access</li>
+                <li>✓ Full AI Customization</li>
+                <li>✓ Trainer Consultation</li>
+            </ul>
+            <a href="{{ url_for('payment', plan='Premium') }}" class="btn-primary" style="text-decoration: none; display: block; text-align: center;">Select Plan</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('available_classes') }}">📅 Available Classes</a></li>
+        <li><a href="{{ url_for('my_bookings') }}" class="active">📋 My Bookings</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>My Booked Sessions</h1>
+        <p>Manage your upcoming fitness classes.</p>
+    </header>
+
+    <div class="card">
+        <h3>✅ Registered Classes</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Schedule</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.class_name }}</td>
+                    <td>{{ booking.schedule }}</td>
+                    <td><span style="color: var(--accent-color); font-weight: 700;">BOOKED</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="text-align: center;">No bookings found. <a href="{{ url_for('available_classes') }}" style="color: var(--primary-color);">Book your first class!</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

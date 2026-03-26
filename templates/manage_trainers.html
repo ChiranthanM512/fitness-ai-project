@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Trainers - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness Admin</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Admin Home</a></li>
+        <li><a href="{{ url_for('manage_members') }}">👥 Manage Members</a></li>
+        <li><a href="{{ url_for('manage_trainers') }}" class="active">🏋️ Manage Trainers</a></li>
+        <li><a href="{{ url_for('manage_classes_admin') }}">📅 Manage Classes</a></li>
+        <li><a href="{{ url_for('reports') }}">📋 Reports</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Manage Trainers</h1>
+        <p>Review and moderate trainer profiles and specialties.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{{ url_for('add_trainer_admin') }}" class="btn-primary" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 20px; background: var(--primary-color);">+ Add New Trainer</a>
+        </div>
+    </header>
+
+    <div class="card">
+        <h3>🏋️ Trainer List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialty</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trainer in trainers %}
+                <tr>
+                    <td>{{ trainer.id }}</td>
+                    <td>{{ trainer.name }}</td>
+                    <td>{{ trainer.specialty }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_trainer_admin', id=trainer.id) }}" class="btn-primary" style="padding: 5px 10px; width: auto; background: var(--secondary-color); text-decoration: none; font-size: 0.8rem;">Edit</a>
+                        <a href="{{ url_for('delete_trainer', id=trainer.id) }}" style="padding: 5px 10px; background: #ff4757; color: white; text-decoration: none; border-radius: 4px; font-size: 0.8rem; margin-left: 5px;">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

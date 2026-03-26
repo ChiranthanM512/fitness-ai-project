@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Trainer Profile - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}" class="active">👤 My Profile</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Edit Coach Profile</h1>
+        <p>Update your display name and coaching specialization.</p>
+    </header>
+
+    <div class="card" style="max-width: 600px;">
+        <form method="POST">
+            <div class="form-group">
+                <label>Professional Name</label>
+                <input type="text" name="name" value="{{ user.name }}" required>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1rem;">
+                <label>Specialization / Specialty</label>
+                <input type="text" name="specialty" value="{{ user.specialty }}" placeholder="e.g. HIIT, Yoga, Powerlifting" required>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 10px;">
+                <button type="submit" class="btn-primary">Save Profile 💾</button>
+                <a href="{{ url_for('profile') }}" class="btn-primary" style="background: #555; text-decoration: none; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

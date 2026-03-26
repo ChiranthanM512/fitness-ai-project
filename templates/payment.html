@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Membership - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Membership Payment Required</h1>
+        <p>Complete your payment to unlock personalized workout plans and predictions.</p>
+    </header>
+
+    <div class="card" style="max-width: 500px; text-align: center; margin: 2rem auto;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">💳</div>
+        <h2 style="color: var(--primary-color);">{{ plan }} Subscription</h2>
+        <p style="margin-bottom: 2rem;">Unlock full AI access for <strong>{{ duration }}</strong>.</p>
+        
+        <form method="POST">
+            <button type="submit" class="btn-primary" style="font-size: 1.2rem; padding: 15px 30px;">Pay & Activate</button>
+        </form>
+        
+        <p style="font-size: 0.8rem; margin-top: 1.5rem; color: #888;">Payments are secure and encrypted. Cancel anytime.</p>
+    </div>
+</div>
+
+</body>
+</html>

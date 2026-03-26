@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness Admin</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}" class="active">🏠 Admin Home</a></li>
+        <li><a href="{{ url_for('manage_members') }}">👥 Manage Members</a></li>
+        <li><a href="{{ url_for('manage_trainers') }}">🏋️ Manage Trainers</a></li>
+        <li><a href="{{ url_for('manage_classes_admin') }}">📅 Manage Classes</a></li>
+        <li><a href="{{ url_for('reports') }}">📋 Reports</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>System Administration</h1>
+        <p>Monitor platform growth and membership activity.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>👥 Total Platform Users</h3>
+            <p style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">{{ stats.total_users }}</p>
+        </div>
+        <div class="card">
+            <h3>💳 Active Memberships</h3>
+            <p style="font-size: 2.5rem; font-weight: 700; color: var(--accent-color);">{{ stats.active_members }}</p>
+        </div>
+        <div class="card">
+            <h3>🎟️ Total Bookings</h3>
+            <p style="font-size: 2.5rem; font-weight: 700; color: #fff;">{{ stats.total_bookings }}</p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+        <h3>⚙️ Admin Quick Actions</h3>
+        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+            <a href="{{ url_for('manage_members') }}" class="btn-primary" style="text-decoration: none;">Manage Members</a>
+            <a href="{{ url_for('manage_trainers') }}" class="btn-primary" style="text-decoration: none; background: var(--secondary-color);">Manage Trainers</a>
+            <a href="{{ url_for('manage_classes_admin') }}" class="btn-primary" style="text-decoration: none; background: var(--accent-color);">Manage Classes</a>
+            <a href="{{ url_for('system_logs') }}" class="btn-primary" style="background: #333; text-decoration: none; text-align: center;">System Logs</a>
+            <a href="{{ url_for('reset_cache') }}" class="btn-primary" style="background: #e74c3c; text-decoration: none; text-align: center;">Reset Platform Cache</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prediction - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+        <li><a href="{{ url_for('prediction') }}" class="active">📊 Prediction</a></li>
+        <li><a href="{{ url_for('workout') }}">🏋️ Workout Plan</a></li>
+        <li><a href="{{ url_for('available_classes') }}">📅 Classes</a></li>
+        <li><a href="{{ url_for('membership') }}">💳 Membership</a></li>
+        <li><a href="{{ url_for('progress') }}">📈 Progress</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>AI Fitness Prediction</h1>
+        <p>Enter your stats to see your AI-analyzed fitness level.</p>
+    </header>
+
+    <div class="card" style="max-width: 600px;">
+        <form method="POST">
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Age (years)</label>
+                    <input type="number" name="age" placeholder="e.g. 25" required>
+                </div>
+                <div class="form-group">
+                    <label>Height (cm)</label>
+                    <input type="number" name="height" placeholder="e.g. 175" required>
+                </div>
+                <div class="form-group">
+                    <label>Current Weight (kg)</label>
+                    <input type="number" name="weight" step="0.1" placeholder="e.g. 80" required>
+                </div>
+                <div class="form-group">
+                    <label>Starting Weight (kg)</label>
+                    <input type="number" name="start_weight" step="0.1" placeholder="e.g. 85">
+                </div>
+                <div class="form-group">
+                    <label>Target Weight (kg)</label>
+                    <input type="number" name="target_weight" step="0.1" placeholder="e.g. 70" required>
+                </div>
+                <div class="form-group">
+                    <label>Workouts / Week</label>
+                    <input type="number" name="workouts" placeholder="e.g. 4" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 1rem;">Analyze & Predict</button>
+        </form>
+
+        {% if result %}
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0, 255, 136, 0.1); border-radius: 8px; border: 1px solid var(--accent-color);">
+            <h4 style="color: var(--accent-color);">AI Result:</h4>
+            <p style="font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: white;">{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

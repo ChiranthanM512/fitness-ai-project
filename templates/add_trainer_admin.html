@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Trainer - Fitness AI Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness Admin</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Admin Home</a></li>
+        <li><a href="{{ url_for('manage_members') }}">👥 Manage Members</a></li>
+        <li><a href="{{ url_for('manage_trainers') }}" class="active">🏋️ Manage Trainers</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Add New Trainer</h1>
+        <p>Provision a new coach account and professional profile.</p>
+    </header>
+
+    <div class="card" style="max-width: 600px;">
+        <form method="POST">
+            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">🔐 Account Credentials</h3>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="trainer_username" required>
+            </div>
+            <div class="form-group" style="margin-top: 1rem;">
+                <label>Initial Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid rgba(255,255,255,0.1);">
+
+            <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">👤 Professional Profile</h3>
+            <div class="form-group">
+                <label>Full Display Name</label>
+                <input type="text" name="name" placeholder="Coach Sarah Miller" required>
+            </div>
+            <div class="form-group" style="margin-top: 1rem;">
+                <label>Specialty</label>
+                <input type="text" name="specialty" placeholder="Weightlifting, Fat Loss Specialist" required>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 10px;">
+                <button type="submit" class="btn-primary">Provision Account 🏋️‍♀️</button>
+                <a href="{{ url_for('manage_trainers') }}" class="btn-primary" style="background: #333; text-decoration: none; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

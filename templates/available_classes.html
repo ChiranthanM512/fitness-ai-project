@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Classes - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Fitness AI</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('available_classes') }}" class="active">📅 Available Classes</a></li>
+        <li><a href="{{ url_for('my_bookings') }}">📋 My Bookings</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Available Classes</h1>
+        <p>Book a session with our expert trainers.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        {% for cls in classes %}
+        <div class="card">
+            <h3>{{ cls.class_name }}</h3>
+            <p><strong>Schedule:</strong> {{ cls.schedule }}</p>
+            <p><strong>Capacity:</strong> {{ cls.capacity }} seats</p>
+            
+            {% if cls.is_booked %}
+                <button class="btn-primary" style="background: var(--accent-color); cursor: default; margin-top: 1rem;" disabled>✅ Booked</button>
+            {% else %}
+                <a href="{{ url_for('book_class', id=cls.id) }}" class="btn-primary" style="text-decoration: none; display: inline-block; text-align: center; margin-top: 1rem;">Book Now</a>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="card">
+            <h3>No classes available</h3>
+            <p>Check back later or view your bookings.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fitness AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-container">
+
+<div class="card login-card">
+    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Fitness AI Login</h2>
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; padding: 12px;">Login</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-dim);">
+        Don't have an account? <a href="{{ url_for('signup') }}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Sign Up</a>
+    </p>
+    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-dim); font-size: 0.9rem;">
+        Demo: Any credentials will work.
+    </p>
+</div>
+
+</body>
+</html>

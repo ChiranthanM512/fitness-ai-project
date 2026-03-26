@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Classes - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Portal</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">🏠 Admin Home</a></li>
+        <li><a href="{{ url_for('manage_trainers') }}">🏋️ Manage Trainers</a></li>
+        <li><a href="{{ url_for('manage_classes_admin') }}" class="active">📅 Manage Classes</a></li>
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <header>
+        <h1>System Class Oversight</h1>
+        <p>Oversee all fitness sessions and assign/reassign coaching staff.</p>
+    </header>
+
+    <div class="card">
+        <h3>📅 All Scheduled Classes</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Schedule</th>
+                    <th>Current Trainer</th>
+                    <th>Assign New Trainer</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for class in classes %}
+                <tr>
+                    <td>{{ class.class_name }}</td>
+                    <td>{{ class.schedule }}</td>
+                    <td><strong>{{ class.trainer_name or 'No Trainer' }}</strong></td>
+                    <td>
+                        <form action="{{ url_for('assign_trainer') }}" method="POST" style="display: flex; gap: 5px;">
+                            <input type="hidden" name="class_id" value="{{ class.id }}">
+                            <select name="trainer_id" style="padding: 5px; background: #222; color: #fff; border: 1px solid #444; border-radius: 4px;">
+                                {% for trainer in trainers %}
+                                <option value="{{ trainer.id }}" {% if trainer.id == class.trainer_id %}selected{% endif %}>{{ trainer.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="btn-primary" style="padding: 5px 10px; width: auto; font-size: 0.8rem;">Assign</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
